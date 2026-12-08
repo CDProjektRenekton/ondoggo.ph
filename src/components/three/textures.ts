@@ -43,8 +43,8 @@ export function drawLogomark(
 /** White logomark on transparent, tinted by the material colour. */
 export const logoDecal = () =>
   memo("logo", () => {
-    const { c, ctx } = canvas(512);
-    drawLogomark(ctx, 256, 256, 400, "#fff");
+    const { c, ctx } = canvas(1024);
+    drawLogomark(ctx, 512, 512, 800, "#fff");
     const t = new THREE.CanvasTexture(c);
     t.colorSpace = THREE.SRGBColorSpace;
     t.anisotropy = 8;
@@ -57,7 +57,7 @@ export const logoDecal = () =>
  */
 export const lidBump = () =>
   memo("lidBump", () => {
-    const S = 1024;
+    const S = 2048;
     const { c, ctx } = canvas(S);
     ctx.fillStyle = "#000";
     ctx.fillRect(0, 0, S, S);
@@ -82,7 +82,7 @@ export const lidBump = () =>
       ctx.fillText(ch, 0, 0);
       ctx.restore();
     });
-    ctx.lineWidth = 6;
+    ctx.lineWidth = 12;
     ctx.globalAlpha = 0.5;
     ctx.beginPath();
     ctx.arc(cx, cy, S * 0.485, 0, Math.PI * 2);
@@ -92,18 +92,30 @@ export const lidBump = () =>
     return t;
   });
 
-/** Black webbing with two reflective stripes, repeats along the cord. */
+/** Black nylon webbing: twill weave with a reflective dashed stripe near each edge. */
 export const webbing = () =>
   memo("webbing", () => {
-    const { c, ctx } = canvas(256, 64);
-    ctx.fillStyle = "#121212";
-    ctx.fillRect(0, 0, 256, 64);
-    ctx.fillStyle = "#1d1d1d";
-    for (let x = 0; x < 256; x += 4) ctx.fillRect(x, 0, 2, 64);
-    ctx.fillStyle = "#cfcfcf";
-    for (let x = 0; x < 256; x += 16) {
-      ctx.fillRect(x, 10, 10, 4);
-      ctx.fillRect(x + 6, 50, 10, 4);
+    const { c, ctx } = canvas(512, 128);
+    ctx.fillStyle = "#101011";
+    ctx.fillRect(0, 0, 512, 128);
+    // diagonal twill
+    ctx.strokeStyle = "#1c1c1e";
+    ctx.lineWidth = 3;
+    for (let x = -128; x < 512; x += 7) {
+      ctx.beginPath();
+      ctx.moveTo(x, 0);
+      ctx.lineTo(x + 128, 128);
+      ctx.stroke();
+    }
+    // edge selvedge
+    ctx.fillStyle = "#08080a";
+    ctx.fillRect(0, 0, 512, 6);
+    ctx.fillRect(0, 122, 512, 6);
+    // reflective dashes
+    ctx.fillStyle = "#d9d9d9";
+    for (let x = 0; x < 512; x += 32) {
+      ctx.fillRect(x + 2, 16, 20, 7);
+      ctx.fillRect(x + 12, 105, 20, 7);
     }
     const t = new THREE.CanvasTexture(c);
     t.colorSpace = THREE.SRGBColorSpace;
@@ -116,13 +128,13 @@ export const webbing = () =>
 /** Vertical ridges for the knurled bag-dispenser cap. */
 export const knurl = () =>
   memo("knurl", () => {
-    const { c, ctx } = canvas(512, 32);
+    const { c, ctx } = canvas(1024, 32);
     const g = ctx.createLinearGradient(0, 0, 16, 0);
     g.addColorStop(0, "#000");
     g.addColorStop(0.5, "#fff");
     g.addColorStop(1, "#000");
     ctx.fillStyle = g;
-    for (let x = 0; x < 512; x += 16) {
+    for (let x = 0; x < 1024; x += 16) {
       ctx.save();
       ctx.translate(x, 0);
       ctx.fillRect(0, 0, 16, 32);
@@ -130,7 +142,52 @@ export const knurl = () =>
     }
     const t = new THREE.CanvasTexture(c);
     t.wrapS = THREE.RepeatWrapping;
-    t.repeat.set(3, 1);
+    t.repeat.set(2, 1);
+    t.anisotropy = 8;
+    return t;
+  });
+
+/**
+ * Bottom of the bag-dispenser cap: matte disc with the X-shaped slit the bag
+ * feeds through. White reads as the cap colour, so one texture serves as the
+ * colour map and the bump map.
+ */
+export const capBottom = () =>
+  memo("capBottom", () => {
+    const S = 512;
+    const { c, ctx } = canvas(S);
+    ctx.fillStyle = "#fff";
+    ctx.fillRect(0, 0, S, S);
+    ctx.strokeStyle = "#cfcfcf";
+    ctx.lineWidth = 6;
+    ctx.beginPath();
+    ctx.arc(S / 2, S / 2, S * 0.47, 0, Math.PI * 2);
+    ctx.stroke();
+    ctx.save();
+    ctx.translate(S / 2, S / 2);
+    for (const a of [Math.PI / 4, -Math.PI / 4]) {
+      ctx.save();
+      ctx.rotate(a);
+      // bevelled slot: a grey lip around a dark slit
+      ctx.fillStyle = "#8a8a8a";
+      ctx.beginPath();
+      ctx.roundRect(-S * 0.31, -S * 0.05, S * 0.62, S * 0.1, S * 0.045);
+      ctx.fill();
+      ctx.restore();
+    }
+    for (const a of [Math.PI / 4, -Math.PI / 4]) {
+      ctx.save();
+      ctx.rotate(a);
+      ctx.fillStyle = "#121212";
+      ctx.beginPath();
+      ctx.roundRect(-S * 0.28, -S * 0.026, S * 0.56, S * 0.052, S * 0.024);
+      ctx.fill();
+      ctx.restore();
+    }
+    ctx.restore();
+    const t = new THREE.CanvasTexture(c);
+    t.colorSpace = THREE.SRGBColorSpace;
+    t.anisotropy = 8;
     return t;
   });
 
@@ -147,30 +204,5 @@ export const glow = () =>
     ctx.fillRect(0, 0, 256, 256);
     const t = new THREE.CanvasTexture(c);
     t.colorSpace = THREE.SRGBColorSpace;
-    return t;
-  });
-
-/** Fine grain so large plastic faces are not perfectly even. */
-export const grain = () =>
-  memo("grain", () => {
-    const S = 256;
-    const { c, ctx } = canvas(S);
-    const img = ctx.createImageData(S, S);
-    let seed = 7;
-    const rnd = () => {
-      seed = (seed * 16807) % 2147483647;
-      return seed / 2147483647;
-    };
-    for (let i = 0; i < S * S; i++) {
-      const v = 118 + rnd() * 20;
-      img.data[i * 4] = v;
-      img.data[i * 4 + 1] = v;
-      img.data[i * 4 + 2] = v;
-      img.data[i * 4 + 3] = 255;
-    }
-    ctx.putImageData(img, 0, 0);
-    const t = new THREE.CanvasTexture(c);
-    t.wrapS = t.wrapT = THREE.RepeatWrapping;
-    t.repeat.set(6, 6);
     return t;
   });

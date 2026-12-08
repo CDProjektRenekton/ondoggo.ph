@@ -8,28 +8,30 @@ import { SITE } from "@/lib/site";
 import { formatPeso } from "@/lib/format";
 
 export const metadata: Metadata = {
-  title: "The all-in-one leash",
+  title: "The OnDogGo All-In-One Leash",
   description:
-    "Retractable 5 m leash with a one-hand lock, 3-LED flashlight, foldable bowl, kibble compartment and waste-bag dispenser in one handle. Blueberry Cream or Strawberry Milk, ₱1,499.",
+    "One compact, hand-friendly tool that replaces the five things you used to carry on every walk: a retractable leash, poop bag dispenser, foldable bowl, food storage, and an LED flashlight. ₱1,499 flat.",
   alternates: { canonical: "/leash" },
   openGraph: { images: [{ url: "/images/model-strawberry-hand.jpg", width: 1080, height: 1080 }] },
 };
 
 const SPECS: [string, string][] = [
-  ["Leash", "Retractable cord, extends up to 5 meters, metal snap hook"],
-  ["Lock", "One button: temporary lock and full lock"],
-  ["Light", "Three-LED flashlight with a slide switch, runs on 2 × AAA batteries"],
-  ["Bowl", "Detachable lid with foldable silicone walls, for water or food"],
-  ["Storage", "Kibble compartment with a flip lid, for dry food and treats"],
-  ["Waste bags", "Built-in dispenser in the grip, refillable; one roll in the box"],
-  ["Colourways", FLAVORS.map((f) => `${f.name} (${f.colorway.toLowerCase()})`).join(", ")],
-  ["Packaging", "ondoggo mailer box, 10 × 7 × 4 in, with the user manual"],
+  ["Leash length", "5 meters retractable, with a one-button lock and a metal snap hook"],
+  ["Weight", "Lightweight, hand-friendly"],
+  ["Material", "Durable ABS"],
+  ["Battery", "Replaceable: two AAA batteries for the LED flashlight"],
+  ["Colors", `Red & Navy Blue: ${FLAVORS.map((f) => `${f.name} (${f.colorway.toLowerCase()})`).join(", ")}`],
+  ["First", "Philippines' first complete leash system"],
+  ["Bowl", "Detachable, with foldable silicone walls, for water or food"],
+  ["Food storage", "Compartment with a flip lid, for dry food and treats"],
+  ["Poop bags", "Built-in dispenser in the grip, refillable; one roll in the box"],
+  ["Packaging", "OnDogGo mailer box, 10 × 7 × 4 in, with the user manual"],
 ];
 
 const GALLERY = [
   { src: "/images/bowl-detach.jpg", alt: "A hand holding the leash while the other holds the detached bowl", w: 1400, h: 2100 },
   { src: "/images/hook-detail.jpg", alt: "Close-up of the metal snap hook against the drum", w: 1400, h: 2100 },
-  { src: "/images/blueprint.jpg", alt: "The ondoggo leash drawn as a labelled diagram of every feature", w: 1800, h: 1800 },
+  { src: "/images/blueprint.jpg", alt: "The OnDogGo leash drawn as a labelled diagram of every feature", w: 1800, h: 1800 },
   { src: "/images/box-bag-leash.jpg", alt: "The Blueberry Cream leash with the red mailer box and a paper bag", w: 1400, h: 2100 },
 ];
 
@@ -74,7 +76,7 @@ export default function LeashPage() {
     "@type": "Product",
     name: PRODUCT.name,
     description: metadata.description,
-    brand: { "@type": "Brand", name: "ondoggo" },
+    brand: { "@type": "Brand", name: "OnDogGo" },
     image: [`${SITE.url}/images/model-blueberry.jpg`, `${SITE.url}/images/model-strawberry.jpg`, `${SITE.url}/images/both-flavors.jpg`],
     sku: PRODUCT.id,
     color: FLAVORS.map((f) => f.name).join(", "),
@@ -127,7 +129,7 @@ export default function LeashPage() {
         <figure className="specs__manual">
           <Image
             src="/images/user-manual.jpg"
-            alt="The ondoggo user manual: numbered drawings for the bowl, flashlight, lock, leash, kibble storage and waste bags"
+            alt="The OnDogGo user manual: numbered drawings for the bowl, flashlight, lock, leash, kibble storage and waste bags"
             width={1800}
             height={2557}
             sizes="(min-width: 900px) 34vw, 90vw"

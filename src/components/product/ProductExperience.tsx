@@ -17,12 +17,12 @@ const byId = (id: string) => [...TOUR, ...EXTRAS].find((f) => f.id === id) as Fe
 
 // the order the page walks through the leash
 const CHAPTERS: { id: Exclude<ChapterId, "overview">; chip: string }[] = [
-  { id: "retractable-leash", chip: "Leash" },
+  { id: "retractable-leash", chip: "5m retractable" },
   { id: "lock-button", chip: "Lock" },
-  { id: "led-flashlight", chip: "Light" },
-  { id: "foldable-bowl", chip: "Bowl" },
-  { id: "kibble-storage", chip: "Kibble" },
-  { id: "waste-bag-dispenser", chip: "Bags" },
+  { id: "led-flashlight", chip: "LED light" },
+  { id: "foldable-bowl", chip: "Foldable bowl" },
+  { id: "kibble-storage", chip: "Food storage" },
+  { id: "waste-bag-dispenser", chip: "Poop bags" },
   { id: "ergonomic-handle", chip: "Grip" },
 ];
 
@@ -131,7 +131,7 @@ export function ProductExperience() {
           <div
             className="pdp__canvas"
             role="img"
-            aria-label="3D model of the ondoggo leash. Drag, or use the arrow keys, to turn it."
+            aria-label="3D model of the OnDogGo leash. Drag, or use the arrow keys, to turn it."
             tabIndex={0}
             onPointerDown={onPointerDown}
             onPointerMove={onPointerMove}
@@ -156,13 +156,15 @@ export function ProductExperience() {
 
       <div className="pdp__content">
         <section ref={buy} className="pdp__buy" data-chapter="overview" aria-labelledby="product-title">
+          <p className="label pdp__eyebrow">5-in-1 multifunctional leash</p>
           <h1 id="product-title" className="pdp__title">
-            the all-in-one leash
+            The OnDogGo All-In-One Leash
           </h1>
           <p className="pdp__price">{formatPeso(PRODUCT.price)}</p>
           <p className="pdp__lede">
-            A retractable leash, an LED flashlight, a foldable bowl, kibble storage and a waste-bag dispenser, all in one
-            handle. Made for walks where you would rather not carry five things.
+            One compact, hand-friendly tool that replaces the five things you used to carry on every walk. It has a
+            retractable leash, poop bag dispenser, foldable bowl, food storage, and an LED flashlight, all in one warm,
+            rounded design made for modern pet parents.
           </p>
           <FlavorPicker size="lg" />
           <div className="pdp__buy-row">
@@ -170,9 +172,11 @@ export function ProductExperience() {
             <AddToCartButton qty={qty} className="btn btn--primary pdp__add" />
           </div>
           <ul className="pdp__assure">
+            <li>7-day warranty</li>
+            <li>7-day easy returns</li>
             <li>Pay by GCash or BDO bank transfer.</li>
-            <li>Ships from Quezon City, or meet up along Katipunan.</li>
-            <li>A roll of waste bags comes in the box.</li>
+            <li>Shipping nationwide, or meet up along Katipunan.</li>
+            <li>A roll of poop bags comes in the box.</li>
           </ul>
         </section>
 
@@ -186,7 +190,7 @@ export function ProductExperience() {
               <h2 id={`${c.id}-title`} className="chapter__title">
                 {f.title}
               </h2>
-              <p className="chapter__body">{f.body}</p>
+              <p className="chapter__body">{f.body ?? f.line}</p>
               {f.steps.length > 0 && (
                 <ol className="steps">
                   {f.steps.map((s) => (

@@ -281,7 +281,7 @@ export function CheckoutForm() {
             </div>
             <div className="qr">
               <div className="qr__poster">
-                <Image src={method.qr} alt={`ondoggo ${method.label} QR code`} width={900} height={1268} sizes="(min-width: 900px) 280px, 70vw" />
+                <Image src={method.qr} alt={`OnDogGo ${method.label} QR code`} width={900} height={1268} sizes="(min-width: 900px) 280px, 70vw" />
               </div>
               <div className="qr__copy">
                 <p className="qr__amount">

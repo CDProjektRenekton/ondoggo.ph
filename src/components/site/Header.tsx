@@ -8,8 +8,9 @@ import { cartCount, useCart, usePacking } from "@/lib/store";
 import { useHydrated } from "@/lib/use-hydrated";
 
 const NAV = [
-  { href: "/leash", label: "The leash" },
-  { href: "/about", label: "About" },
+  { href: "/leash", label: "Shop" },
+  { href: "/about", label: "About Us" },
+  { href: "/about#contact", label: "Contact" },
 ];
 
 export function Header() {
@@ -36,7 +37,7 @@ export function Header() {
         Skip to content
       </a>
       <div className="site-header__bar">
-        <Link href="/" className="site-header__logo" aria-label="ondoggo home" onClick={() => setOpen(false)}>
+        <Link href="/" className="site-header__logo" aria-label="OnDogGo home" onClick={() => setOpen(false)}>
           <Logotype />
         </Link>
         <nav className={`site-nav ${open ? "is-open" : ""}`} aria-label="Main">

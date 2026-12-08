@@ -70,7 +70,7 @@ export function ThankYou() {
           </ol>
           {!r.proofSent && (
             <div className="thanks__qr">
-              <Image src={method.qr} alt={`ondoggo ${method.label} QR code`} width={900} height={1268} sizes="220px" />
+              <Image src={method.qr} alt={`OnDogGo ${method.label} QR code`} width={900} height={1268} sizes="220px" />
             </div>
           )}
         </section>

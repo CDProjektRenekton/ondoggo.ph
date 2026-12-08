@@ -12,7 +12,7 @@ const NOTES = [
   },
   {
     src: "/images/prototype-fest.jpg",
-    alt: "The ondoggo booth under a blue tent at Prototype Fest, with a banner and leashes on the table",
+    alt: "The OnDogGo booth under a blue tent at Prototype Fest, with a banner and leashes on the table",
     w: 1600,
     h: 2400,
     caption: "first look.",
@@ -20,7 +20,7 @@ const NOTES = [
   },
   {
     src: "/images/uptc-table.jpg",
-    alt: "Both ondoggo colourways on a table next to a ₱1,499 price card and a scan-to-pay sign",
+    alt: "Both OnDogGo colourways on a table next to a ₱1,499 price card and a scan-to-pay sign",
     w: 1600,
     h: 1067,
     caption: "until we meet again",
@@ -28,7 +28,7 @@ const NOTES = [
   },
   {
     src: "/images/walk-steps.jpg",
-    alt: "A poodle in a gingham dress walking down steps on a Strawberry Milk ondoggo leash",
+    alt: "A poodle in a gingham dress walking down steps on a Strawberry Milk OnDogGo leash",
     w: 1400,
     h: 2100,
     caption: "thank woo, pawrents!",
@@ -44,7 +44,7 @@ export function FieldNotes() {
           out on the walk.
         </h2>
         <p>
-          ondoggo started as a student project on Katipunan and has been meeting dogs and their pawrents at fairs and expos
+          OnDogGo started as a student project on Katipunan and has been meeting dogs and their pawrents at fairs and expos
           ever since.{" "}
           <Link href="/about" className="link-arrow">
             Read our story

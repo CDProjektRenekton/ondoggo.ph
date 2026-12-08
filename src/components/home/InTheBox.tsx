@@ -12,7 +12,7 @@ export function InTheBox() {
       <div className="box-section__photo">
         <Image
           src="/images/box-top.jpg"
-          alt="The red ondoggo mailer box, lid closed, logo printed in white"
+          alt="The red OnDogGo mailer box, lid closed, logo printed in white"
           fill
           sizes="(min-width: 900px) 50vw, 100vw"
           className="cover"

@@ -20,17 +20,17 @@ const body = Figtree({
 export const metadata: Metadata = {
   metadataBase: new URL(SITE.url),
   title: {
-    default: "ondoggo · your all-in-one leash",
-    template: "%s · ondoggo",
+    default: "OnDogGo — Your All-In-One Leash",
+    template: "%s · OnDogGo",
   },
   description:
-    "A retractable dog leash with a built-in LED flashlight, foldable bowl, kibble storage and waste-bag dispenser. Two colourways, ₱1,499, from Quezon City.",
-  applicationName: "ondoggo",
+    "Philippines' first complete leash system. Five features, one warm walk: a retractable leash, poop bag dispenser, foldable bowl, food storage, and an LED flashlight in one leash. ₱1,499 flat.",
+  applicationName: "OnDogGo",
   openGraph: {
     type: "website",
-    siteName: "ondoggo",
+    siteName: "OnDogGo",
     locale: "en_PH",
-    images: [{ url: "/images/both-flavors.jpg", width: 1800, height: 1200, alt: "Both ondoggo leash colourways on a red studio set" }],
+    images: [{ url: "/images/both-flavors.jpg", width: 1800, height: 1200, alt: "Both OnDogGo leash colourways on a red studio set" }],
   },
   twitter: { card: "summary_large_image" },
 };

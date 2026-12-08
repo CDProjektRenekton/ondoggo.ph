@@ -1,16 +1,26 @@
 import * as THREE from "three";
 import type { FlavorId } from "@/lib/catalog";
 
-// Colours sampled from the studio photos of each colourway.
+// Colours sampled from the studio and phone photos of each colourway.
 export type Palette = {
+  /** Moulded body shell. */
   body: string;
   bodyRough: number;
   bodyCoat: number;
+  /** Rubber pad on the top bar. */
+  pad: string;
+  /** Thumb lock and bag-dispenser cap. */
+  lock: string;
+  /** Small black-ish parts: cord exit, LED switch, bezel. */
+  trim: string;
+  /** Bowl lid. */
   lid: string;
   logo: string;
-  trim: string;
-  cap: string;
+  /** Collapsible bowl wall. */
+  silicone: string;
+  /** Tint of the clear lamp housing, seen at its thick edges. */
   lens: string;
+  /** Frosted kibble cup. */
   cup: string;
   hook: string;
   hookRough: number;
@@ -19,29 +29,33 @@ export type Palette = {
 export const PALETTES: Record<FlavorId, Palette> = {
   "blueberry-cream": {
     body: "#22305c",
-    bodyRough: 0.52,
-    bodyCoat: 0.25,
-    lid: "#f2e4c6",
+    bodyRough: 0.46,
+    bodyCoat: 0.35,
+    pad: "#1a2448",
+    lock: "#1d2a52",
+    trim: "#11162a",
+    lid: "#f0dcb6",
     logo: "#8d1f2d",
-    trim: "#141c38",
-    cap: "#f2e4c6",
-    lens: "#dfe8ee",
-    cup: "#eef0f2",
-    hook: "#d4d7dc",
-    hookRough: 0.2,
+    silicone: "#2a3a6c",
+    lens: "#e6eef4",
+    cup: "#f1f3f5",
+    hook: "#d6d9de",
+    hookRough: 0.16,
   },
   "strawberry-milk": {
-    body: "#d0222a",
-    bodyRough: 0.32,
-    bodyCoat: 0.75,
-    lid: "#f5b8c1",
-    logo: "#c42a3e",
-    trim: "#151515",
-    cap: "#151515",
-    lens: "#ffb36e",
-    cup: "#ffdfe4",
-    hook: "#2b2b30",
-    hookRough: 0.35,
+    body: "#cc1f27",
+    bodyRough: 0.36,
+    bodyCoat: 0.7,
+    pad: "#1b1b1d",
+    lock: "#18181a",
+    trim: "#121213",
+    lid: "#f6b4b6",
+    logo: "#9b1c2c",
+    silicone: "#e0262c",
+    lens: "#ffc27a",
+    cup: "#fff0f2",
+    hook: "#3b3b40",
+    hookRough: 0.32,
   },
 };
 

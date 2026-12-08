@@ -141,7 +141,7 @@ ${o.notes ? `<p style="margin:12px 0 4px"><b>Notes</b><br>${esc(o.notes)}</p>` :
 ${totals}
 <p style="margin:16px 0 8px"><b>Paying by ${esc(pay.label)}</b><br>${attachment ? "Thanks for sending your payment screenshot. We will check it and email you when your order is confirmed." : `Please send exactly <b>${formatPeso(total)}</b> using the QR code on the checkout page, then reply to this email with your receipt screenshot.`}</p>
 <p style="margin:12px 0 8px"><b>${esc(ship.label)}</b><br>${address}<br>${esc(ship.detail)}.</p>
-<p style="margin:16px 0 0">Questions? Just reply to this email.<br>Let’s be ondoggo everyday.</p>`,
+<p style="margin:16px 0 0">Questions? Just reply to this email.<br>Be OnDogGo Everyday.</p>`,
   );
 
   const text = `Order ${orderId}\n${o.lines.map((l) => `${flavorById(l.flavor)?.name} x ${l.qty}`).join("\n")}\nShipping: ${ship.label} ${formatPeso(ship.fee)}\nTotal: ${formatPeso(total)}\nPayment: ${pay.label}`;
@@ -170,7 +170,7 @@ ${totals}
         from: mailFrom(),
         to: o.contact.email,
         replyTo: notifyTo(),
-        subject: `Your ondoggo order ${orderId}`,
+        subject: `Your OnDogGo order ${orderId}`,
         html: customerHtml,
         text,
       })

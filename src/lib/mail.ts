@@ -29,7 +29,7 @@ export function transport() {
   return cached;
 }
 
-export const mailFrom = () => process.env.MAIL_FROM || `ondoggo <${process.env.SMTP_USER}>`;
+export const mailFrom = () => process.env.MAIL_FROM || `OnDogGo <${process.env.SMTP_USER}>`;
 export const notifyTo = () => process.env.ORDER_NOTIFY_TO || SITE.email;
 
 export const esc = (s: string) =>

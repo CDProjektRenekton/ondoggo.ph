@@ -10,7 +10,7 @@ import { useReducedMotion } from "@/lib/use-reduced-motion";
 const PackingCanvas = dynamic(() => import("./PackingCanvas"), { ssr: false });
 
 const opening = (r: PackingRequest) =>
-  r.kind === "cart" ? `Packing ${flavorById(r.flavor)?.name ?? ""} into an ondoggo box` : `Packing order ${r.orderId}`;
+  r.kind === "cart" ? `Packing ${flavorById(r.flavor)?.name ?? ""} into an OnDogGo box` : `Packing order ${r.orderId}`;
 
 /**
  * Plays the "into the official box" moment. For the cart, the packed box then

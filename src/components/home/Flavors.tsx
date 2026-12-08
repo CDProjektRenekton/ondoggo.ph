@@ -8,12 +8,12 @@ import { useFlavor } from "@/lib/store";
 const SHOTS: Record<string, { src: string; alt: string; line: string }> = {
   "blueberry-cream": {
     src: "/images/model-blueberry.jpg",
-    alt: "The Blueberry Cream ondoggo leash from the side: navy handle, beige drum",
+    alt: "The Blueberry Cream OnDogGo leash from the side: navy handle, beige drum",
     line: "Navy blue handle, beige bowl and drum. Quiet enough for every outfit.",
   },
   "strawberry-milk": {
     src: "/images/model-strawberry.jpg",
-    alt: "The Strawberry Milk ondoggo leash from the side: red handle, baby pink drum",
+    alt: "The Strawberry Milk OnDogGo leash from the side: red handle, baby pink drum",
     line: "Bright red handle, baby pink bowl and drum. Easy to spot from across the park.",
   },
 };

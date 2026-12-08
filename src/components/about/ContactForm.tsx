@@ -50,8 +50,8 @@ export function ContactForm() {
       )}
       <div className="step__grid">
         <div className="field" data-invalid={fields.name ? true : undefined}>
-          <label htmlFor="c-name">Name</label>
-          <input id="c-name" name="name" autoComplete="name" required aria-invalid={fields.name ? true : undefined} aria-describedby={fields.name ? "c-name-err" : undefined} />
+          <label htmlFor="c-name">Your name</label>
+          <input id="c-name" name="name" autoComplete="name" placeholder="Juan Dela Cruz" required aria-invalid={fields.name ? true : undefined} aria-describedby={fields.name ? "c-name-err" : undefined} />
           {fields.name && (
             <p id="c-name-err" className="field__error">
               {fields.name}
@@ -60,7 +60,7 @@ export function ContactForm() {
         </div>
         <div className="field" data-invalid={fields.email ? true : undefined}>
           <label htmlFor="c-email">Email</label>
-          <input id="c-email" name="email" type="email" autoComplete="email" required aria-invalid={fields.email ? true : undefined} aria-describedby={fields.email ? "c-email-err" : undefined} />
+          <input id="c-email" name="email" type="email" autoComplete="email" placeholder="you@email.com" required aria-invalid={fields.email ? true : undefined} aria-describedby={fields.email ? "c-email-err" : undefined} />
           {fields.email && (
             <p id="c-email-err" className="field__error">
               {fields.email}
@@ -69,7 +69,7 @@ export function ContactForm() {
         </div>
         <div className="field span-2" data-invalid={fields.message ? true : undefined}>
           <label htmlFor="c-message">Message</label>
-          <textarea id="c-message" name="message" rows={5} required maxLength={2000} aria-invalid={fields.message ? true : undefined} aria-describedby={fields.message ? "c-message-err" : undefined} />
+          <textarea id="c-message" name="message" rows={5} placeholder="Tell us what's on your mind…" required maxLength={2000} aria-invalid={fields.message ? true : undefined} aria-describedby={fields.message ? "c-message-err" : undefined} />
           {fields.message && (
             <p id="c-message-err" className="field__error">
               {fields.message}

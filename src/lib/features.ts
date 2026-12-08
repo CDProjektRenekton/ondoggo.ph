@@ -1,12 +1,13 @@
-// Feature copy, taken from the ondoggo brochure, packaging and user manual.
+// Feature copy. Names and one-line descriptions match the first OnDogGo site;
+// the steps come from the user manual in the box.
 
 export type Feature = {
   id: string;
   title: string;
-  /** One-line summary used on the home tour. */
+  /** The feature in a sentence or two: the home tour and the product page. */
   line: string;
-  /** Longer copy for the product page. */
-  body: string;
+  /** More detail, where the one line is not enough. */
+  body?: string;
   /** Steps from the user manual. */
   steps: string[];
   photo?: { src: string; alt: string };
@@ -16,70 +17,60 @@ export const TOUR: Feature[] = [
   {
     id: "retractable-leash",
     title: "retractable leash",
-    line: "A smooth 5-meter cord with a one-hand lock. Let go of the slack and it winds itself back in.",
-    body:
-      "The cord lives inside the drum and pays out from the front of the handle, up to five meters. Clip the steel hook to your dog's collar or harness, give them room to sniff, and use the lock button to hold the length you want.",
+    line: "Smooth 5-meter retractable cord with one-hand brake. Let your dog roam, then reel them close in a heartbeat.",
     steps: [
       "Clip the steel leash hook to your dog's collar or harness.",
       "Pull the leash outward to extend it, up to five meters.",
       "Use the leash lock button to set the length you need.",
     ],
-    photo: { src: "/images/leash-pull.jpg", alt: "A hand pulling the cord out of a Strawberry Milk ondoggo leash" },
+    photo: { src: "/images/leash-pull.jpg", alt: "A hand pulling the cord out of a Strawberry Milk OnDogGo leash" },
   },
   {
     id: "led-flashlight",
     title: "LED flashlight",
-    line: "Three LEDs in the nose of the handle light the path on early-morning and late-night walks.",
-    body:
-      "A small black slide switch on the back of the handle turns the light on and off, so your thumb finds it without looking. Two AAA batteries sit under a cover on top of the handle.",
+    line: "A bright LED light lights the path for early-morning and late-night walks, so you and your dog stay safe.",
     steps: [
       "Find the slide switch on the back of the handle.",
       "Slide it up to turn the light on, down to turn it off.",
       "To change batteries, pull the tab on the cover at the top of the handle.",
       "Insert two AAA batteries, then replace the cover.",
     ],
-    photo: { src: "/images/flashlight-on.jpg", alt: "The ondoggo flashlight switched on, seen from the front" },
+    photo: { src: "/images/flashlight-on.jpg", alt: "The OnDogGo flashlight switched on, seen from the front" },
   },
   {
     id: "foldable-bowl",
-    title: "foldable bowl",
-    line: "The logo lid twists off and flicks open into a bowl for water or food. It folds flat and twists back on.",
-    body:
-      "The bowl is the cap on the logo side of the drum. Twist it off, flick it down and the silicone walls drop open. Set it on the ground, pour, and when your dog is done, dry it, fold it flat and twist it back on.",
+    title: "detachable foldable bowl",
+    line: "A detachable foldable bowl unfolds for water or kibble on the go, then tucks neatly back into the handle.",
     steps: [
       "Hold the bowl with the logo facing you and the leash pointing right.",
       "Turn it counterclockwise to detach it.",
       "Give it a quick downward flick to unfold, then set it on a flat surface.",
       "To reattach, line up the arrows and turn it clockwise until it is firm.",
     ],
-    photo: { src: "/images/bowl-in-use.jpg", alt: "A poodle drinking from the unfolded ondoggo bowl" },
+    photo: { src: "/images/bowl-in-use.jpg", alt: "A poodle drinking from the unfolded OnDogGo bowl" },
   },
   {
     id: "kibble-storage",
-    title: "kibble storage",
-    line: "On the other side of the drum, a compartment with an easy-open flip lid carries a portion of kibble.",
-    body:
-      "Treats stay close and easy to reach. The compartment twists off for refilling and cleaning, and it is made for dry food and treats only.",
+    title: "food storage",
+    line: "A sealed compartment in the base holds a portion of kibble or treats, perfect for long walks and quick trips.",
     steps: [
       "Turn the leash over to the side opposite the bowl.",
       "Flip open the lid to hand out a treat.",
       "To refill, turn the compartment clockwise to detach it, fill it with dry food or treats, and turn it counterclockwise to reattach.",
     ],
-    photo: { src: "/images/poodle-box-blueberry.jpg", alt: "A poodle beside a Blueberry Cream ondoggo leash with kibble in its storage compartment" },
+    photo: { src: "/images/poodle-box-blueberry.jpg", alt: "A poodle beside a Blueberry Cream OnDogGo leash with kibble in its storage compartment" },
   },
   {
     id: "waste-bag-dispenser",
-    title: "waste bag dispenser",
-    line: "A refillable roll lives in the bottom of the grip. Pull out a bag when you need one. A roll comes in the box.",
-    body:
-      "No separate pouch clipped to the leash. The roll sits inside the grip and feeds out of a hole in the bottom cover, ready to pull.",
+    title: "poop bag dispenser",
+    line: "A built-in roll holder means you'll never be caught bag-less on the sidewalk again. Refill in seconds.",
     steps: [
       "Twist the bottom cover of the handle to remove it.",
       "Take the tape off the roll and pull out the end of the first bag.",
       "Thread it through the hole in the cover.",
       "Reattach the cover. The bag now hangs ready under the grip.",
     ],
-    photo: { src: "/images/model-strawberry-hand.jpg", alt: "A hand holding a Strawberry Milk ondoggo leash with a waste bag hanging from the grip" },
+    photo: { src: "/images/model-strawberry-hand.jpg", alt: "A hand holding a Strawberry Milk OnDogGo leash with a poop bag hanging from the grip" },
   },
 ];
 

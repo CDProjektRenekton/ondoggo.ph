@@ -30,17 +30,17 @@ const STOPS = [
 type PoseSet = Record<"hero" | "s1" | "s2" | "s3" | "s4" | "s5" | "outro", Pose>;
 
 const WIDE: PoseSet = {
-  hero: pose({ x: 3.5, y: -0.95, rx: 0.06, ry: -0.5, rz: 0.03, s: 0.9 }),
+  hero: pose({ x: 4.1, y: -1.05, rx: 0.06, ry: -0.5, rz: 0.03, s: 0.86 }),
   s1: pose({ x: -2.9, y: 0.75, rx: 0.04, ry: -0.1, s: 0.86 }),
   s2: pose({ x: -3.1, y: 0.3, rx: 0.05, ry: -0.85, rz: 0.05, s: 1.02 }),
   s3: pose({ x: 3.2, y: 0.85, rx: 0.1, ry: -0.3, s: 0.9 }),
   s4: pose({ x: 2.9, y: 0.4, rx: 0.12, ry: Math.PI - 0.55, s: 0.98 }),
   s5: pose({ x: -1.6, y: 0.85, rx: 0.34, ry: -0.45, rz: 0.05, s: 1.0 }),
-  outro: pose({ x: 0.9, y: 0.35, rx: 0.06, ry: -0.42 + Math.PI * 2, s: 0.92 }),
+  outro: pose({ x: 0.9, y: 1.25, rx: 0.06, ry: -0.42 + Math.PI * 2, s: 0.74 }), // above the closing copy
 };
 
 const TALL: PoseSet = {
-  hero: pose({ x: 0.5, y: 0.75, rx: 0.06, ry: -0.5, s: 0.74 }),
+  hero: pose({ x: 0.5, y: -0.4, rx: 0.06, ry: -0.5, s: 0.68 }), // under the headline
   s1: pose({ x: -1.0, y: 2.3, ry: -0.1, s: 0.6 }),
   s2: pose({ x: -0.7, y: 2.2, ry: -0.85, rz: 0.05, s: 0.66 }),
   s3: pose({ x: 0.5, y: 2.6, rx: 0.1, ry: -0.3, s: 0.62 }),
@@ -109,7 +109,8 @@ export function HomeStage() {
           const tl = gsap.timeline({ paused: true, defaults: { ease: "none" } });
           const stopIn = (i: number, at: number) => {
             tl.fromTo(`[data-stop="${i}"]`, { autoAlpha: 0 }, { autoAlpha: 1, duration: 1.2 }, at);
-            tl.fromTo(`[data-stop="${i}"] .tour__title`, { clipPath: "inset(0% 100% 0% 0%)" }, { clipPath: "inset(0% 0% 0% 0%)", duration: 2.4, ease: "power2.out" }, at);
+            // the wipe leaves room round the box for descenders and overhangs
+            tl.fromTo(`[data-stop="${i}"] .tour__title`, { clipPath: "inset(-25% 100% -35% -10%)" }, { clipPath: "inset(-25% -10% -35% -10%)", duration: 2.4, ease: "power2.out" }, at);
             tl.fromTo(`[data-stop="${i}"] .tour__num`, { yPercent: 30, autoAlpha: 0 }, { yPercent: 0, autoAlpha: 1, duration: 2, ease: "power2.out" }, at);
           };
           const stopOut = (i: number, at: number) => tl.to(`[data-stop="${i}"]`, { autoAlpha: 0, duration: 1.2 }, at);
@@ -118,7 +119,7 @@ export function HomeStage() {
           tl.set({}, {}, 100); // fixes the length at 100 units
 
           // hero hands over to the tour
-          tl.to(".stage__title", { yPercent: -30, autoAlpha: 0, duration: 5, ease: "power1.in" }, 4);
+          tl.to(".stage__head", { yPercent: -30, autoAlpha: 0, duration: 5, ease: "power1.in" }, 4);
           tl.to(".stage__hero-ui", { autoAlpha: 0, y: -24, duration: 3.5 }, 4);
           tl.to(".stage__cue", { autoAlpha: 0, duration: 2 }, 1);
           tl.to(refs.tilt, { amount: 0, duration: 4 }, 5);
@@ -226,9 +227,12 @@ export function HomeStage() {
         <div className="stage__night" aria-hidden="true" />
         <div className="stage__pool" aria-hidden="true" />
 
-        <h1 id="stage-title" className="stage__title">
-          <span>more than</span> <span>a leash.</span>
-        </h1>
+        <div className="stage__head">
+          <p className="stage__eyebrow">First in the Philippines</p>
+          <h1 id="stage-title" className="stage__title">
+            <span>your</span> <span>all-in-one</span> <span>leash.</span>
+          </h1>
+        </div>
 
         <div className="stage__canvas">
           <StageScene refs={refs} active={visible} onReady={onReady} eventSource={pin} />
@@ -236,14 +240,15 @@ export function HomeStage() {
 
         <div className="stage__hero-ui">
           <p className="stage__lede">
-            A retractable leash with a flashlight, a foldable bowl, kibble storage and a waste-bag dispenser, all built into one handle.
+            Five items in your bag. One in your hand. One OnDogGo leash, everything built in, for {formatPeso(PRODUCT.price)}{" "}
+            flat.
           </p>
           <div className="stage__buy">
             <FlavorPicker />
             <div className="stage__buy-row">
               <AddToCartButton />
-              <Link className="link-quiet" href="/leash">
-                See every detail
+              <Link className="link-quiet" href="/about">
+                Our story
               </Link>
             </div>
           </div>
@@ -276,10 +281,23 @@ export function HomeStage() {
         </nav>
 
         <div className="stage__finale">
-          <p className="stage__finale-title">five stops. one handle.</p>
+          <p className="stage__finale-title">ready for your next walk?</p>
+          <dl className="stage__math">
+            <div>
+              <dt>Buying the 5 items separately</dt>
+              <dd>~₱3,500</dd>
+            </div>
+            <div className="stage__math-ours">
+              <dt>One OnDogGo leash</dt>
+              <dd>{formatPeso(PRODUCT.price)}</dd>
+            </div>
+          </dl>
+          <p className="stage__save">Save over ₱2,000.</p>
           <div className="stage__finale-row">
-            <span className="stage__price">{formatPeso(PRODUCT.price)}</span>
             <AddToCartButton label="Add to cart" />
+            <Link className="link-quiet" href="/leash">
+              Shop the leash
+            </Link>
           </div>
         </div>
       </div>

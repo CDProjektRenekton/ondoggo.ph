@@ -18,7 +18,7 @@ export function Studio({ world, intensity = 1.35 }: { world?: World; intensity?:
   });
   return (
     <>
-      <Environment resolution={256} frames={1}>
+      <Environment resolution={512} frames={1}>
         <color attach="background" args={["#1a0b0d"]} />
         <Lightformer form="rect" intensity={5} position={[-6, 7, 6]} scale={[9, 7, 1]} target={[0, 0, 0]} color="#fff6ec" />
         <Lightformer form="rect" intensity={9} position={[7, 2, -6]} scale={[1.2, 10, 1]} target={[0, 0, 0]} color="#ffe9e0" />

@@ -17,8 +17,8 @@ export type Flavor = {
 
 export const PRODUCT = {
   id: "ondoggo-all-in-one-leash",
-  name: "ondoggo All-in-One Leash",
-  shortName: "ondoggo leash",
+  name: "OnDogGo All-In-One Leash",
+  shortName: "OnDogGo leash",
   price: 1499,
   currency: "PHP",
   // schema.org availability for search results. Change to PreOrder or
