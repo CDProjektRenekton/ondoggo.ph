@@ -6,6 +6,7 @@ import { PAYMENT_METHODS, SITE } from "@/lib/site";
 import { formatPeso } from "@/lib/format";
 import { esc, letter, mailConfigured, mailFrom, notifyTo, transport } from "@/lib/mail";
 import { MAX_PROOF_BYTES, PH_MOBILE, normalizePhone, type OrderResult } from "@/lib/order";
+import { markOrderEmailed, saveOrder } from "@/lib/server/records";
 
 export const runtime = "nodejs";
 
@@ -146,10 +147,30 @@ ${totals}
 
   const text = `Order ${orderId}\n${o.lines.map((l) => `${flavorById(l.flavor)?.name} x ${l.qty}`).join("\n")}\nShipping: ${ship.label} ${formatPeso(ship.fee)}\nTotal: ${formatPeso(total)}\nPayment: ${pay.label}`;
 
+  if (!mailConfigured() && process.env.NODE_ENV === "production") {
+    return bad(503, `Online orders are not open yet. Please message us at ${SITE.email} to order.`);
+  }
+
+  // saved for the admin dashboard before anything is emailed
+  const saved = await saveOrder({
+    id: orderId,
+    name: o.contact.name,
+    email: o.contact.email,
+    phone: o.contact.phone,
+    shippingMethod: ship.id,
+    shippingLabel: ship.label,
+    shippingFee: ship.fee,
+    address: ship.needsAddress ? { street: d.street, barangay: d.barangay, city: d.city, province: d.province, zip: d.zip, landmark: d.landmark } : null,
+    paymentMethod: pay.id,
+    paymentReference: o.payment.reference,
+    proofUploaded: Boolean(attachment),
+    lines: o.lines.map((l) => ({ flavor: l.flavor, qty: l.qty, price: PRODUCT.price })),
+    subtotal,
+    total,
+    notes: o.notes,
+  });
+
   if (!mailConfigured()) {
-    if (process.env.NODE_ENV === "production") {
-      return bad(503, `Online orders are not open yet. Please message us at ${SITE.email} to order.`);
-    }
     console.info(`[orders] SMTP not configured; order ${orderId} not emailed.\n${text}`);
     return Response.json({ ok: true, orderId, subtotal, shipping: ship.fee, total, emailed: false } satisfies OrderResult);
   }
@@ -177,8 +198,11 @@ ${totals}
       .catch((e) => console.error(`[orders] confirmation to customer failed for ${orderId}`, e));
   } catch (e) {
     console.error(`[orders] could not send order ${orderId}`, e);
+    // the order is in the admin dashboard, so the customer does not need to order again
+    if (saved) return Response.json({ ok: true, orderId, subtotal, shipping: ship.fee, total, emailed: false } satisfies OrderResult);
     return bad(502, `We could not send your order just now. Please try again, or email us at ${SITE.email}.`);
   }
 
+  if (saved) await markOrderEmailed(orderId);
   return Response.json({ ok: true, orderId, subtotal, shipping: ship.fee, total, emailed: true } satisfies OrderResult);
 }

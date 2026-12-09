@@ -1,8 +1,5 @@
 import type { Metadata, Viewport } from "next";
 import { Fredoka, Figtree } from "next/font/google";
-import { Header } from "@/components/site/Header";
-import { Footer } from "@/components/site/Footer";
-import { PackingOverlay } from "@/components/packing/PackingOverlay";
 import { SITE } from "@/lib/site";
 import "./globals.css";
 
@@ -42,12 +39,7 @@ export const viewport: Viewport = {
 export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
     <html lang="en-PH" className={`${display.variable} ${body.variable}`}>
-      <body>
-        <Header />
-        <main id="main">{children}</main>
-        <Footer />
-        <PackingOverlay />
-      </body>
+      <body>{children}</body>
     </html>
   );
 }

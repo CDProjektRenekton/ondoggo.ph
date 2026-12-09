@@ -1,6 +1,7 @@
 import { z } from "zod";
 import { SITE } from "@/lib/site";
 import { esc, letter, mailConfigured, mailFrom, notifyTo, transport } from "@/lib/mail";
+import { markMessageEmailed, saveMessage } from "@/lib/server/records";
 
 export const runtime = "nodejs";
 
@@ -29,8 +30,10 @@ export async function POST(request: Request) {
   }
   const m = parsed.data;
 
+  if (!mailConfigured() && process.env.NODE_ENV === "production") return bad(503, `Messages are not set up yet. Please email us at ${SITE.email}.`);
+  const savedId = await saveMessage({ name: m.name, email: m.email, message: m.message });
+
   if (!mailConfigured()) {
-    if (process.env.NODE_ENV === "production") return bad(503, `Messages are not set up yet. Please email us at ${SITE.email}.`);
     console.info(`[contact] SMTP not configured; message from ${m.email} not sent.`);
     return Response.json({ ok: true, emailed: false });
   }
@@ -46,7 +49,9 @@ export async function POST(request: Request) {
     });
   } catch (e) {
     console.error("[contact] send failed", e);
+    if (savedId) return Response.json({ ok: true, emailed: false });
     return bad(502, `We could not send that just now. Please email us at ${SITE.email}.`);
   }
+  if (savedId) await markMessageEmailed(savedId);
   return Response.json({ ok: true, emailed: true });
 }
